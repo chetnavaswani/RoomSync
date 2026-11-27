@@ -85,6 +85,7 @@ def allocations():
     with db() as con:
         return jsonify([dict(r) for r in con.execute("SELECT * FROM allocations ORDER BY room_no")])
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True)
+    app.run(debug=False)
